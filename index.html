@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Word Meter</title>
+<style>
+  body { margin: 8vh auto; max-width: 720px; padding: 0 5%; background: #eff5f2; color: #143b35; font: 1rem system-ui; }
+  h1 { letter-spacing: -.05em; font-size: 2.6rem; margin-bottom: .3em; }
+  textarea { box-sizing: border-box; width: 100%; height: 42vh; resize: vertical; border: 1px solid #91b4ab; border-radius: 16px; padding: 1.3rem; font: 1.1rem/1.6 Georgia, serif; }
+  output { display: block; padding: 1rem 0; font-weight: 600; line-height: 2; }
+  button { background: #176654; color: white; border: none; border-radius: 2rem; padding: .7rem 1.4rem; font: inherit; cursor: pointer; }
+</style>
+<main>
+  <h1>Word Meter</h1>
+  <p>Type or paste a draft. Your text stays in this tab.</p>
+  <textarea id="draft" aria-label="Draft" placeholder="Start writing…" spellcheck="false"></textarea>
+  <output for="draft"></output>
+  <button type="button">Clear text</button>
+</main>
+<script>
+  const draft = document.querySelector('#draft');
+  const stats = document.querySelector('output');
+  function update() {
+    const text = draft.value;
+    const words = (text.match(/\S+/gu) || []).length;
+    const chars = Array.from(text).length;
+    const minutes = Math.ceil(words / 200);
+    stats.textContent = [words + (words === 1 ? ' word' : ' words'),
+      chars + (chars === 1 ? ' character' : ' characters'),
+      minutes + ' min read'].join('   ·   ');
+  }
+  draft.addEventListener('input', update);
+  document.querySelector('button').addEventListener('click', () => {
+    draft.value = '';
+    update();
+    draft.focus();
+  });
+  update();
+</script>
+</html>
